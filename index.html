@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07080d">
+<title>Der zerbrochne Krug – Eine Weihnachtsnacht im Archiv</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=UnifrakturMaguntia&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Atmosphäre: Hintergrund -->
+<div id="bg">
+  <svg id="bg-window" viewBox="0 0 400 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e8eefc" stop-opacity=".9"/>
+        <stop offset="35%" stop-color="#b9c7e6" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#0b1020" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1630"/>
+        <stop offset="1" stop-color="#05070e"/>
+      </linearGradient>
+      <clipPath id="archClip">
+        <path d="M80 640 L80 260 Q80 90 200 40 Q320 90 320 260 L320 640 Z"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#archClip)">
+      <rect x="0" y="0" width="400" height="700" fill="url(#nightSky)"/>
+      <circle cx="250" cy="190" r="120" fill="url(#moonGlow)"/>
+      <circle cx="250" cy="190" r="30" fill="#e9edf7" opacity=".92"/>
+      <circle cx="262" cy="182" r="28" fill="#0d1630" opacity=".25"/>
+      <!-- Wolkenfetzen -->
+      <g class="clouds" fill="#1b2440" opacity=".75">
+        <ellipse cx="150" cy="230" rx="90" ry="12"/>
+        <ellipse cx="290" cy="250" rx="70" ry="9"/>
+        <ellipse cx="200" cy="150" rx="60" ry="7"/>
+      </g>
+      <!-- Silhouette: Kapelle mit Fialen (Cambridge) und kahle Eiche (Friedrich) -->
+      <path fill="#04050a" d="M80 640 L80 470 L110 470 L110 420 L118 380 L126 420 L126 470 L160 470 L160 410 L200 360 L240 410 L240 470 L274 470 L274 420 L282 380 L290 420 L290 470 L320 470 L320 640 Z"/>
+      <g stroke="#04050a" fill="none" stroke-linecap="round">
+        <path stroke-width="7" d="M140 640 L140 520 Q138 490 120 470"/>
+        <path stroke-width="4" d="M140 520 Q160 495 175 470 M120 470 Q105 455 98 430 M140 545 Q118 530 100 528 M175 470 Q185 455 182 440 M120 470 Q125 450 132 438"/>
+        <path stroke-width="2" d="M98 430 Q92 420 95 410 M182 440 Q190 430 196 428 M100 528 Q90 520 86 512 M132 438 Q130 425 137 418"/>
+      </g>
+    </g>
+    <!-- Maßwerk (Perpendicular Gothic) -->
+    <g fill="none" stroke="#1d1a17" stroke-width="10">
+      <path d="M80 640 L80 260 Q80 90 200 40 Q320 90 320 260 L320 640"/>
+    </g>
+    <g fill="none" stroke="#1d1a17" stroke-width="5">
+      <line x1="146" y1="110" x2="146" y2="640"/><line x1="200" y1="40" x2="200" y2="640"/><line x1="254" y1="110" x2="254" y2="640"/>
+      <line x1="80" y1="330" x2="320" y2="330"/><line x1="80" y1="480" x2="320" y2="480"/>
+      <path d="M80 330 Q113 270 146 330 Q173 270 200 330 Q227 270 254 330 Q287 270 320 330"/>
+      <circle cx="200" cy="170" r="38"/>
+    </g>
+    <path d="M0 0 H400 V700 H0 Z M80 640 L80 260 Q80 90 200 40 Q320 90 320 260 L320 640 Z" fill="#07080d" fill-rule="evenodd"/>
+  </svg>
+  <div id="fog1" class="fog"></div><div id="fog2" class="fog"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+<div id="candleglow" aria-hidden="true"></div>
+
+<!-- Kopfleiste -->
+<header id="hud" class="hidden">
+  <div class="hud-clock" id="hudClock" title="Zeit bis Mitternacht">
+    <svg viewBox="0 0 24 24" class="ico"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    <span id="clockText">23:30</span>
+  </div>
+  <div class="hud-shards" id="hudShards" aria-label="Gefundene Scherben"></div>
+  <div class="hud-btns">
+    <button class="icon-btn" id="btnHint" aria-label="Hinweis">
+      <svg viewBox="0 0 24 24" class="ico"><path d="M12 2c-2 3-5 4-5 9a5 5 0 0 0 10 0c0-5-3-6-5-9z" fill="currentColor" opacity=".85"/><path d="M12 9c-1 1.5-2 2-2 4a2 2 0 0 0 4 0c0-2-1-2.5-2-4z" fill="#07080d"/></svg>
+    </button>
+    <button class="icon-btn" id="btnSound" aria-label="Ton an/aus">
+      <svg viewBox="0 0 24 24" class="ico" id="icoSound"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="stage"></main>
+
+<!-- Overlays -->
+<div id="toast" class="hidden"></div>
+<div id="modal" class="hidden"><div class="modal-card" id="modalCard"></div></div>
+<div id="scare" class="hidden"></div>
+<div id="blackout" class="hidden"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/puzzles.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
